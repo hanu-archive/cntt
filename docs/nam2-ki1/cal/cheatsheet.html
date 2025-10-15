@@ -1,0 +1,395 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Cheatsheet - A complete guide to Hanu&#x27;s CS Curriculum</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+        <link rel="stylesheet" href="../../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../../highlight.css">
+        <link rel="stylesheet" href="../../tomorrow-night.css">
+        <link rel="stylesheet" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">A complete guide to Hanu&#x27;s CS Curriculum</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h2 id="-linear-algebra--cheat-sheet-for-exam-review"><a class="header" href="#-linear-algebra--cheat-sheet-for-exam-review">🎯 <strong>LINEAR ALGEBRA – CHEAT SHEET (for Exam Review)</strong></a></h2>
+<p><em>(Dựa theo David C. Lay – 6th Edition, Ch.1–4)</em></p>
+<hr />
+<h2 id="-1-linear-equations--row-reduction"><a class="header" href="#-1-linear-equations--row-reduction">🧮 1️⃣ LINEAR EQUATIONS &amp; ROW REDUCTION</a></h2>
+<p><strong>Hệ phương trình tuyến tính:</strong>
+\[
+A\mathbf{x} = \mathbf{b}
+\]</p>
+<ul>
+<li><strong>Dạng tổng quát:</strong>
+\[
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1 \
+\vdots \
+a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n = b_m
+\end{cases}
+\]</li>
+</ul>
+<p><strong>Ba phép biến đổi hàng cơ bản:</strong></p>
+<ol>
+<li>Đổi chỗ hai hàng</li>
+<li>Nhân một hàng với hằng \( \neq 0 \)</li>
+<li>Cộng bội của một hàng vào hàng khác</li>
+</ol>
+<p><strong>Echelon Form (EF):</strong></p>
+<ul>
+<li>Tất cả phần tử dưới pivot \( = 0 \)</li>
+<li>Pivot của hàng dưới nằm <strong>bên phải</strong> pivot của hàng trên</li>
+<li>Hàng zero ở dưới cùng</li>
+</ul>
+<p><strong>Reduced Echelon Form (RREF):</strong></p>
+<ul>
+<li>Pivot \( = 1 \)</li>
+<li>Mỗi pivot là phần tử duy nhất \( \neq 0 \) trong cột đó</li>
+</ul>
+<p><strong>Dạng nghiệm:</strong></p>
+<ul>
+<li><strong>Có nghiệm duy nhất:</strong> mỗi biến cơ bản có pivot</li>
+<li><strong>Vô nghiệm:</strong> có hàng \( [0 \ 0 \ \dots \ 0 \ | \ b\neq0] \)</li>
+<li><strong>Vô số nghiệm:</strong> có biến tự do (free variable)</li>
+</ul>
+<hr />
+<h2 id="-2-matrix-algebra--inverse"><a class="header" href="#-2-matrix-algebra--inverse">🧊 2️⃣ MATRIX ALGEBRA &amp; INVERSE</a></h2>
+<p><strong>Phép toán cơ bản:</strong></p>
+<ul>
+<li>Cộng: \( (A + B)<em>{ij} = a</em>{ij} + b_{ij} \)</li>
+<li>Nhân vô hướng: \( (kA)<em>{ij} = k a</em>{ij} \)</li>
+<li>Nhân ma trận: \( (AB)<em>{ij} = \sum_k a</em>{ik} b_{kj} \)</li>
+<li>Chuyển vị: \( (A^T)<em>{ij} = a</em>{ji} \)</li>
+</ul>
+<p><strong>Ma trận nghịch đảo:</strong>
+\[
+A^{-1}A = I = AA^{-1}
+\]
+<strong>Điều kiện:</strong> chỉ tồn tại nếu \( \det(A) \neq 0 \)</p>
+<p><strong>Tính \( (A^{-1}) \):</strong>
+\[
+[A | I] \xrightarrow{\text{row reduction}} [I | A^{-1}]
+\]</p>
+<p><strong>Tính chất:</strong></p>
+<ul>
+<li>\( (AB)^{-1} = B^{-1}A^{-1} \)</li>
+<li>\( (A^T)^{-1} = (A^{-1})^T \)</li>
+</ul>
+<p><strong>Dạng bài thi:</strong></p>
+<ul>
+<li>“Find inverse using row reduction.”</li>
+<li>“Show A is invertible \( \Leftrightarrow \det(A) \neq 0 \).”</li>
+</ul>
+<hr />
+<h2 id="-3-determinants"><a class="header" href="#-3-determinants">📐 3️⃣ DETERMINANTS</a></h2>
+<p><strong>Cách tính (2×2):</strong>
+\[
+\det(A) = a_{11}a_{22} - a_{12}a_{21}
+\]</p>
+<p><strong>Cách tính (n×n):</strong></p>
+<ul>
+<li><strong>Laplace expansion theo hàng hoặc cột:</strong>
+\[
+\det(A) = \sum_j (-1)^{i+j} a_{ij} \det(A_{ij})
+\]
+(với \( A_{ij} \) là ma trận con khi bỏ hàng i, cột j)</li>
+</ul>
+<p><strong>Tính chất quan trọng:</strong></p>
+<ol>
+<li>\( \det(A^T) = \det(A) \)</li>
+<li>Nếu hoán vị hai hàng \( \to \) đổi dấu det</li>
+<li>Nhân 1 hàng với \( k \to \) det nhân \( k \)</li>
+<li>Nếu 2 hàng tỉ lệ \( \to \) det \( = 0 \)</li>
+<li>\( \det(AB) = \det(A)\det(B) \)</li>
+<li>Nếu \( A \) khả nghịch, \( \det(A^{-1}) = 1/\det(A) \)</li>
+</ol>
+<p><strong>Ứng dụng:</strong></p>
+<ul>
+<li>\( A \) khả nghịch \( \Leftrightarrow \det(A) \neq 0 \)</li>
+</ul>
+<hr />
+<h2 id="-4-vector-spaces--subspaces"><a class="header" href="#-4-vector-spaces--subspaces">🧭 4️⃣ VECTOR SPACES &amp; SUBSPACES</a></h2>
+<p><strong>Định nghĩa:</strong>
+Một <em>vector space</em> là tập \( V \) gồm các vector, đóng dưới:</p>
+<ul>
+<li>Cộng: \( u+v \in V \)</li>
+<li>Nhân vô hướng: \( cu \in V \)</li>
+</ul>
+<p><strong>Subspace:</strong> tập con \( W \subseteq V \) là <em>subspace</em> nếu:</p>
+<ol>
+<li>\( 0 \in W \)</li>
+<li>\( u, v \in W \Rightarrow u+v \in W \)</li>
+<li>\( u \in W, c \in \mathbb{R} \Rightarrow cu \in W \)</li>
+</ol>
+<p><strong>Các không gian con quan trọng của ma trận \( A \):</strong></p>
+<ul>
+<li><strong>Column space:</strong> \( \text{Col}(A) = \text{span}{ \text{columns of } A } \)</li>
+<li><strong>Null space:</strong> \( \text{Nul}(A) = { \mathbf{x} | A\mathbf{x}=\mathbf{0} } \)</li>
+<li><strong>Row space:</strong> \( \text{Row}(A) = \text{span}{\text{rows of } A} \)</li>
+</ul>
+<hr />
+<h2 id="-5-linear-independence--basis--dimension"><a class="header" href="#-5-linear-independence--basis--dimension">🧠 5️⃣ LINEAR INDEPENDENCE – BASIS – DIMENSION</a></h2>
+<p><strong>Linear independence:</strong>
+Các vector \( \mathbf{v}_1, \mathbf{v}_2, \ldots, \mathbf{v}_n \) <em>độc lập tuyến tính</em> nếu
+\[
+c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_n\mathbf{v}_n = \mathbf{0} \Rightarrow c_1 = c_2 = \cdots = c_n = 0
+\]
+Nếu tồn tại nghiệm khác \( 0 \Rightarrow \) <em>phụ thuộc tuyến tính</em>.</p>
+<p><strong>Basis:</strong>
+Một tập vector vừa <strong>span</strong> toàn bộ không gian, vừa <strong>độc lập tuyến tính</strong>.</p>
+<p><strong>Dimension:</strong>
+Số lượng vector trong một basis.</p>
+<p><strong>Rank &amp; Nullity:</strong></p>
+<ul>
+<li>Rank(A) \( = \dim(\text{Col}(A)) \)</li>
+<li>Nullity(A) \( = \dim(\text{Nul}(A)) \)</li>
+<li><strong>Rank-Nullity Theorem:</strong>
+\[
+\text{rank}(A) + \text{nullity}(A) = \text{number of columns of } A
+\]</li>
+</ul>
+<hr />
+<h2 id="-6-dẠng-bÀi-Ôn-thi-phỔ-biẾn"><a class="header" href="#-6-dẠng-bÀi-Ôn-thi-phỔ-biẾn">🧾 6️⃣ DẠNG BÀI ÔN THI PHỔ BIẾN</a></h2>
+<div class="table-wrapper"><table><thead><tr><th style="text-align: left">Dạng bài</th><th style="text-align: left">Gợi ý giải nhanh</th><th style="text-align: left"></th><th style="text-align: left"></th></tr></thead><tbody>
+<tr><td style="text-align: left">Giải hệ phương trình</td><td style="text-align: left">Dùng row reduction \( \to \) RREF</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Kiểm tra số nghiệm</td><td style="text-align: left">Dựa vào pivot và hàng toàn \( 0 \)</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Tính nghịch đảo</td><td style="text-align: left">Dùng \[A                                          | I\] \( \to \) \[I | A^{-1}\]</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Tính định thức</td><td style="text-align: left">Sử dụng row ops hoặc cofactor expansion</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Kiểm tra subspace</td><td style="text-align: left">Ba điều kiện (\( 0 \), đóng cộng, đóng nhân)</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Tìm basis cho Col(A), Nul(A)</td><td style="text-align: left">Dùng RREF, lấy cột pivot / nghiệm tự do</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Xác định độc lập tuyến tính</td><td style="text-align: left">Giải \( A\mathbf{x}=\mathbf{0} \), nếu chỉ nghiệm \( 0 \to \) độc lập</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Tính rank, nullity</td><td style="text-align: left">rank \( = \) pivot count, nullity \( = \) free variable count</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="-7-mẸo-Ôn-thi-nhanh"><a class="header" href="#-7-mẸo-Ôn-thi-nhanh">💡 7️⃣ MẸO ÔN THI NHANH</a></h2>
+<ul>
+<li>
+<p>**Luôn bắt đầu bằng kiểm tra \( \det(A) \) ** nếu bài yêu cầu nghịch đảo.</p>
+</li>
+<li>
+<p><strong>Ghi rõ từng bước row reduction</strong>, tránh nhảy bước — giám khảo thường chấm theo quá trình.</p>
+</li>
+<li>
+<p><strong>Pivot \( \Leftrightarrow \) leading 1</strong> trong RREF, <strong>Free variable \( \Leftrightarrow \) không có pivot.</strong></p>
+</li>
+<li>
+<p>Với không gian vectơ:
+“span”, “basis”, “dimension” luôn đi cùng nhau \( \to \) hãy tóm lại bằng sơ đồ:</p>
+<pre><code>span → tạo ra không gian
+basis → tập sinh tối giản
+dimension → số chiều (số vector trong basis)
+</code></pre>
+</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../nam2-ki1/cal/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../nam2-ki1/cal/row-reduction.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../nam2-ki1/cal/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../nam2-ki1/cal/row-reduction.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,974 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>A complete guide to Hanu&#x27;s CS Curriculum</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="highlight.css">
+        <link rel="stylesheet" href="tomorrow-night.css">
+        <link rel="stylesheet" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">A complete guide to Hanu&#x27;s CS Curriculum</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="toán-cao-cấp"><a class="header" href="#toán-cao-cấp">Toán cao cấp</a></h1>
+<p><a href="https://www.aerostudents.com/courses/linear-algebra/linear-algebra.php">Đại số tuyến tính</a></p>
+<h2 id="-mục-tiêu-tổng-quát-của-tuần"><a class="header" href="#-mục-tiêu-tổng-quát-của-tuần">🎯 Mục tiêu tổng quát của tuần</a></h2>
+<blockquote>
+<p>Nắm chắc 4 chủ đề cốt lõi:</p>
+<p>1️⃣ Hệ phương trình tuyến tính</p>
+<p>2️⃣ Ma trận &amp; ma trận nghịch đảo</p>
+<p>3️⃣ Định thức</p>
+<p>4️⃣ Không gian vectơ (bao gồm span, basis, dimension, subspaces)</p>
+</blockquote>
+<hr />
+<h2 id="-kế-hoạch-tự-học-7-ngày-2hngày"><a class="header" href="#-kế-hoạch-tự-học-7-ngày-2hngày">🗓️ Kế hoạch tự học 7 ngày (2h/ngày)</a></h2>
+<h3 id="-ngày-1--linear-equations--row-reduction"><a class="header" href="#-ngày-1--linear-equations--row-reduction"><strong>📘 Ngày 1 – Linear Equations &amp; Row Reduction</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Hiểu và thực hành thuần thục phép biến đổi ma trận, hệ phương trình tuyến tính.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Ch.1 – Sections 1.1 → 1.3</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>Gaussian &amp; Gauss–Jordan elimination</li>
+<li>Pivot, leading variable, free variable</li>
+<li>Consistent / inconsistent system</li>
+</ul>
+</li>
+<li>
+<p><strong>Làm bài tập:</strong> Lay 6th ed. → Section 1.2: các bài có kích thước 3×3 hoặc 3 phương trình 3 ẩn.</p>
+</li>
+<li>
+<p><strong>Mẹo ôn thi:</strong> Tự luyện thao tác row reduction bằng tay ít nhất 3 bài/ngày (dù sai cũng phải hoàn thiện).</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-2--matrix-algebra--inverse-matrix"><a class="header" href="#-ngày-2--matrix-algebra--inverse-matrix"><strong>📘 Ngày 2 – Matrix Algebra &amp; Inverse Matrix</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Nắm khái niệm ma trận và phép toán ma trận.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Ch.2 – Sections 2.1 → 2.3</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>Matrix addition, multiplication, transpose</li>
+<li>Identity matrix</li>
+<li>Inverse matrix (điều kiện tồn tại, cách tính bằng row reduction)</li>
+</ul>
+</li>
+<li>
+<p><strong>Làm bài tập:</strong> Section 2.2 + 2.3: Tính inverse, kiểm tra ( A^{-1}A = I ).</p>
+</li>
+<li>
+<p><strong>Gợi ý:</strong> Luyện thuộc quy tắc nghịch đảo 2×2, 3×3 và cách mở rộng bằng augmented matrix.</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-3--matrix-equations--applications"><a class="header" href="#-ngày-3--matrix-equations--applications"><strong>📘 Ngày 3 – Matrix Equations &amp; Applications</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Ôn lại quan hệ giữa hệ tuyến tính và phương trình ma trận.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Section 2.5 + 2.6</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>( Ax = b ) và ý nghĩa hình học</li>
+<li>Ma trận nghịch đảo trong giải hệ</li>
+<li>Các dạng bài kiểm tra: có nghiệm duy nhất, vô số nghiệm, vô nghiệm.</li>
+</ul>
+</li>
+<li>
+<p><strong>Bài tập:</strong> Giải ( Ax=b ) bằng hai cách: (a) Row Reduction, (b) Dùng ( A^{-1}b ) (nếu tồn tại).</p>
+</li>
+<li>
+<p><strong>Video gợi ý:</strong> [3Blue1Brown – Essence of Linear Algebra, Chapter 2–3]</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-4--determinants"><a class="header" href="#-ngày-4--determinants"><strong>📘 Ngày 4 – Determinants</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Hiểu cách tính và ứng dụng định thức.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Ch.3 – Sections 3.1 → 3.3</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>Laplace expansion</li>
+<li>Tính chất của determinant (hàng đổi chỗ, nhân hằng số, dòng trùng, etc.)</li>
+<li>Ứng dụng: kiểm tra ma trận khả nghịch.</li>
+</ul>
+</li>
+<li>
+<p><strong>Làm bài tập:</strong> Section 3.2, chọn bài 3×3, 4×4.</p>
+</li>
+<li>
+<p><strong>Mẹo thi:</strong> Rất nhiều đề thi hỏi “det(A)=0 ⇒ …?” hoặc “det(AB)=det(A)det(B)”. Học thuộc bảng tính chất.</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-5--vector-spaces--subspaces"><a class="header" href="#-ngày-5--vector-spaces--subspaces"><strong>📘 Ngày 5 – Vector Spaces &amp; Subspaces</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Hiểu bản chất không gian vectơ.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Ch.4 – Sections 4.1 → 4.3</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>Định nghĩa vector space</li>
+<li>Subspace, column space, null space</li>
+<li>Linear combination, span</li>
+</ul>
+</li>
+<li>
+<p><strong>Bài tập:</strong> Section 4.2: xác định một tập con có phải là subspace hay không.</p>
+</li>
+<li>
+<p><strong>Mẹo:</strong> Học thuộc 3 điều kiện subspace: (0 vector ∈ S, đóng cộng, đóng nhân).</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-6--basis-dimension--rank"><a class="header" href="#-ngày-6--basis-dimension--rank"><strong>📘 Ngày 6 – Basis, Dimension &amp; Rank</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Tổng hợp khái niệm cốt lõi cho phần Vector Space.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Ch.4 – Sections 4.4 → 4.6</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>Linear independence</li>
+<li>Basis và Dimension</li>
+<li>Rank, Nullity, Rank-Nullity Theorem</li>
+</ul>
+</li>
+<li>
+<p><strong>Bài tập:</strong> Tìm basis cho column space hoặc null space.</p>
+</li>
+<li>
+<p><strong>Mẹo thi:</strong> Ghi nhớ cách tìm basis bằng row reduction – cực kỳ thường gặp trong đề cuối kỳ.</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-7--tổng-hợp--giả-lập-đề-thi"><a class="header" href="#-ngày-7--tổng-hợp--giả-lập-đề-thi"><strong>📘 Ngày 7 – Tổng hợp &amp; Giả lập đề thi</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Tập trung luyện đề và nhận diện dạng bài.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Làm lại các <strong>bài kiểm tra cuối chương (Chapter Review Exercises)</strong> trong Ch.1 → Ch.4.</p>
+</li>
+<li>
+<p>Tự tạo <strong>1 đề mô phỏng</strong> (5 bài):</p>
+<ol>
+<li>Giải hệ phương trình tuyến tính</li>
+<li>Tính inverse</li>
+<li>Tính determinant</li>
+<li>Xác định subspace</li>
+<li>Tìm basis, rank</li>
+</ol>
+</li>
+<li>
+<p>Ghi chú lại <strong>những lỗi sai / dạng dễ nhầm</strong> (ví dụ: nhầm pivot với free variable, quên kiểm tra det=0,...)</p>
+</li>
+</ul>
+<hr />
+<h2 id="-phần-bổ-trợ-tuỳ-chọn"><a class="header" href="#-phần-bổ-trợ-tuỳ-chọn">🧩 Phần bổ trợ (tuỳ chọn)</a></h2>
+<ul>
+<li>
+<p>🎥 <strong>Video:</strong></p>
+<ul>
+<li>[3Blue1Brown – Essence of Linear Algebra (1–6)] → trực quan hóa cực tốt.</li>
+<li>[Khan Academy – Linear Algebra Full Course] → luyện kỹ năng tính toán.</li>
+</ul>
+</li>
+<li>
+<p>📘 <strong>Flashcard công thức nhanh (tự viết hoặc Anki):</strong></p>
+<ul>
+<li>Cách tính inverse, determinant, rank, nullity.</li>
+</ul>
+</li>
+<li>
+<p>🧠 <strong>Mẹo ôn thi:</strong></p>
+<ul>
+<li>Mỗi công thức phải gắn với “ý nghĩa hình học” hoặc “ứng dụng giải bài”.</li>
+<li>Với bài ma trận, <strong>đừng nhẩm – hãy viết từng bước row reduction rõ ràng</strong>.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p>Nếu bạn muốn, mình có thể giúp bạn <strong>tạo luôn bảng tóm tắt 1 trang (cheat sheet)</strong> gồm:</p>
+<ul>
+<li>Công thức nhanh</li>
+<li>Quy tắc row reduction</li>
+<li>Cách kiểm tra linear independence / subspace / rank
+để bạn ôn trước ngày thi.</li>
+</ul>
+<p>👉 Bạn có muốn mình làm giúp phần “1 trang tóm tắt công thức + dạng bài ôn thi” này không?</p>
+<div style="break-before: page; page-break-before: always;"></div><h2 id="-linear-algebra--cheat-sheet-for-exam-review"><a class="header" href="#-linear-algebra--cheat-sheet-for-exam-review">🎯 <strong>LINEAR ALGEBRA – CHEAT SHEET (for Exam Review)</strong></a></h2>
+<p><em>(Dựa theo David C. Lay – 6th Edition, Ch.1–4)</em></p>
+<hr />
+<h2 id="-1-linear-equations--row-reduction"><a class="header" href="#-1-linear-equations--row-reduction">🧮 1️⃣ LINEAR EQUATIONS &amp; ROW REDUCTION</a></h2>
+<p><strong>Hệ phương trình tuyến tính:</strong>
+\[
+A\mathbf{x} = \mathbf{b}
+\]</p>
+<ul>
+<li><strong>Dạng tổng quát:</strong>
+\[
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1 \
+\vdots \
+a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n = b_m
+\end{cases}
+\]</li>
+</ul>
+<p><strong>Ba phép biến đổi hàng cơ bản:</strong></p>
+<ol>
+<li>Đổi chỗ hai hàng</li>
+<li>Nhân một hàng với hằng \( \neq 0 \)</li>
+<li>Cộng bội của một hàng vào hàng khác</li>
+</ol>
+<p><strong>Echelon Form (EF):</strong></p>
+<ul>
+<li>Tất cả phần tử dưới pivot \( = 0 \)</li>
+<li>Pivot của hàng dưới nằm <strong>bên phải</strong> pivot của hàng trên</li>
+<li>Hàng zero ở dưới cùng</li>
+</ul>
+<p><strong>Reduced Echelon Form (RREF):</strong></p>
+<ul>
+<li>Pivot \( = 1 \)</li>
+<li>Mỗi pivot là phần tử duy nhất \( \neq 0 \) trong cột đó</li>
+</ul>
+<p><strong>Dạng nghiệm:</strong></p>
+<ul>
+<li><strong>Có nghiệm duy nhất:</strong> mỗi biến cơ bản có pivot</li>
+<li><strong>Vô nghiệm:</strong> có hàng \( [0 \ 0 \ \dots \ 0 \ | \ b\neq0] \)</li>
+<li><strong>Vô số nghiệm:</strong> có biến tự do (free variable)</li>
+</ul>
+<hr />
+<h2 id="-2-matrix-algebra--inverse"><a class="header" href="#-2-matrix-algebra--inverse">🧊 2️⃣ MATRIX ALGEBRA &amp; INVERSE</a></h2>
+<p><strong>Phép toán cơ bản:</strong></p>
+<ul>
+<li>Cộng: \( (A + B)<em>{ij} = a</em>{ij} + b_{ij} \)</li>
+<li>Nhân vô hướng: \( (kA)<em>{ij} = k a</em>{ij} \)</li>
+<li>Nhân ma trận: \( (AB)<em>{ij} = \sum_k a</em>{ik} b_{kj} \)</li>
+<li>Chuyển vị: \( (A^T)<em>{ij} = a</em>{ji} \)</li>
+</ul>
+<p><strong>Ma trận nghịch đảo:</strong>
+\[
+A^{-1}A = I = AA^{-1}
+\]
+<strong>Điều kiện:</strong> chỉ tồn tại nếu \( \det(A) \neq 0 \)</p>
+<p><strong>Tính \( (A^{-1}) \):</strong>
+\[
+[A | I] \xrightarrow{\text{row reduction}} [I | A^{-1}]
+\]</p>
+<p><strong>Tính chất:</strong></p>
+<ul>
+<li>\( (AB)^{-1} = B^{-1}A^{-1} \)</li>
+<li>\( (A^T)^{-1} = (A^{-1})^T \)</li>
+</ul>
+<p><strong>Dạng bài thi:</strong></p>
+<ul>
+<li>“Find inverse using row reduction.”</li>
+<li>“Show A is invertible \( \Leftrightarrow \det(A) \neq 0 \).”</li>
+</ul>
+<hr />
+<h2 id="-3-determinants"><a class="header" href="#-3-determinants">📐 3️⃣ DETERMINANTS</a></h2>
+<p><strong>Cách tính (2×2):</strong>
+\[
+\det(A) = a_{11}a_{22} - a_{12}a_{21}
+\]</p>
+<p><strong>Cách tính (n×n):</strong></p>
+<ul>
+<li><strong>Laplace expansion theo hàng hoặc cột:</strong>
+\[
+\det(A) = \sum_j (-1)^{i+j} a_{ij} \det(A_{ij})
+\]
+(với \( A_{ij} \) là ma trận con khi bỏ hàng i, cột j)</li>
+</ul>
+<p><strong>Tính chất quan trọng:</strong></p>
+<ol>
+<li>\( \det(A^T) = \det(A) \)</li>
+<li>Nếu hoán vị hai hàng \( \to \) đổi dấu det</li>
+<li>Nhân 1 hàng với \( k \to \) det nhân \( k \)</li>
+<li>Nếu 2 hàng tỉ lệ \( \to \) det \( = 0 \)</li>
+<li>\( \det(AB) = \det(A)\det(B) \)</li>
+<li>Nếu \( A \) khả nghịch, \( \det(A^{-1}) = 1/\det(A) \)</li>
+</ol>
+<p><strong>Ứng dụng:</strong></p>
+<ul>
+<li>\( A \) khả nghịch \( \Leftrightarrow \det(A) \neq 0 \)</li>
+</ul>
+<hr />
+<h2 id="-4-vector-spaces--subspaces"><a class="header" href="#-4-vector-spaces--subspaces">🧭 4️⃣ VECTOR SPACES &amp; SUBSPACES</a></h2>
+<p><strong>Định nghĩa:</strong>
+Một <em>vector space</em> là tập \( V \) gồm các vector, đóng dưới:</p>
+<ul>
+<li>Cộng: \( u+v \in V \)</li>
+<li>Nhân vô hướng: \( cu \in V \)</li>
+</ul>
+<p><strong>Subspace:</strong> tập con \( W \subseteq V \) là <em>subspace</em> nếu:</p>
+<ol>
+<li>\( 0 \in W \)</li>
+<li>\( u, v \in W \Rightarrow u+v \in W \)</li>
+<li>\( u \in W, c \in \mathbb{R} \Rightarrow cu \in W \)</li>
+</ol>
+<p><strong>Các không gian con quan trọng của ma trận \( A \):</strong></p>
+<ul>
+<li><strong>Column space:</strong> \( \text{Col}(A) = \text{span}{ \text{columns of } A } \)</li>
+<li><strong>Null space:</strong> \( \text{Nul}(A) = { \mathbf{x} | A\mathbf{x}=\mathbf{0} } \)</li>
+<li><strong>Row space:</strong> \( \text{Row}(A) = \text{span}{\text{rows of } A} \)</li>
+</ul>
+<hr />
+<h2 id="-5-linear-independence--basis--dimension"><a class="header" href="#-5-linear-independence--basis--dimension">🧠 5️⃣ LINEAR INDEPENDENCE – BASIS – DIMENSION</a></h2>
+<p><strong>Linear independence:</strong>
+Các vector \( \mathbf{v}_1, \mathbf{v}_2, \ldots, \mathbf{v}_n \) <em>độc lập tuyến tính</em> nếu
+\[
+c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_n\mathbf{v}_n = \mathbf{0} \Rightarrow c_1 = c_2 = \cdots = c_n = 0
+\]
+Nếu tồn tại nghiệm khác \( 0 \Rightarrow \) <em>phụ thuộc tuyến tính</em>.</p>
+<p><strong>Basis:</strong>
+Một tập vector vừa <strong>span</strong> toàn bộ không gian, vừa <strong>độc lập tuyến tính</strong>.</p>
+<p><strong>Dimension:</strong>
+Số lượng vector trong một basis.</p>
+<p><strong>Rank &amp; Nullity:</strong></p>
+<ul>
+<li>Rank(A) \( = \dim(\text{Col}(A)) \)</li>
+<li>Nullity(A) \( = \dim(\text{Nul}(A)) \)</li>
+<li><strong>Rank-Nullity Theorem:</strong>
+\[
+\text{rank}(A) + \text{nullity}(A) = \text{number of columns of } A
+\]</li>
+</ul>
+<hr />
+<h2 id="-6-dẠng-bÀi-Ôn-thi-phỔ-biẾn"><a class="header" href="#-6-dẠng-bÀi-Ôn-thi-phỔ-biẾn">🧾 6️⃣ DẠNG BÀI ÔN THI PHỔ BIẾN</a></h2>
+<div class="table-wrapper"><table><thead><tr><th style="text-align: left">Dạng bài</th><th style="text-align: left">Gợi ý giải nhanh</th><th style="text-align: left"></th><th style="text-align: left"></th></tr></thead><tbody>
+<tr><td style="text-align: left">Giải hệ phương trình</td><td style="text-align: left">Dùng row reduction \( \to \) RREF</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Kiểm tra số nghiệm</td><td style="text-align: left">Dựa vào pivot và hàng toàn \( 0 \)</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Tính nghịch đảo</td><td style="text-align: left">Dùng \[A                                          | I\] \( \to \) \[I | A^{-1}\]</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Tính định thức</td><td style="text-align: left">Sử dụng row ops hoặc cofactor expansion</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Kiểm tra subspace</td><td style="text-align: left">Ba điều kiện (\( 0 \), đóng cộng, đóng nhân)</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Tìm basis cho Col(A), Nul(A)</td><td style="text-align: left">Dùng RREF, lấy cột pivot / nghiệm tự do</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Xác định độc lập tuyến tính</td><td style="text-align: left">Giải \( A\mathbf{x}=\mathbf{0} \), nếu chỉ nghiệm \( 0 \to \) độc lập</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+<tr><td style="text-align: left">Tính rank, nullity</td><td style="text-align: left">rank \( = \) pivot count, nullity \( = \) free variable count</td><td style="text-align: left"></td><td style="text-align: left"></td></tr>
+</tbody></table>
+</div>
+<hr />
+<h2 id="-7-mẸo-Ôn-thi-nhanh"><a class="header" href="#-7-mẸo-Ôn-thi-nhanh">💡 7️⃣ MẸO ÔN THI NHANH</a></h2>
+<ul>
+<li>
+<p>**Luôn bắt đầu bằng kiểm tra \( \det(A) \) ** nếu bài yêu cầu nghịch đảo.</p>
+</li>
+<li>
+<p><strong>Ghi rõ từng bước row reduction</strong>, tránh nhảy bước — giám khảo thường chấm theo quá trình.</p>
+</li>
+<li>
+<p><strong>Pivot \( \Leftrightarrow \) leading 1</strong> trong RREF, <strong>Free variable \( \Leftrightarrow \) không có pivot.</strong></p>
+</li>
+<li>
+<p>Với không gian vectơ:
+“span”, “basis”, “dimension” luôn đi cùng nhau \( \to \) hãy tóm lại bằng sơ đồ:</p>
+<pre><code>span → tạo ra không gian
+basis → tập sinh tối giản
+dimension → số chiều (số vector trong basis)
+</code></pre>
+</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h2 id="-mục-tiêu-của-row-reduction"><a class="header" href="#-mục-tiêu-của-row-reduction">🎯 Mục tiêu của Row Reduction</a></h2>
+<p>Từ ma trận (A), ta muốn biến nó thành <strong>RREF</strong> — tức là:</p>
+<p>[
+\begin{bmatrix}
+1 &amp; * &amp; * &amp; | &amp; * <br />
+0 &amp; 1 &amp; * &amp; | &amp; * <br />
+0 &amp; 0 &amp; 1 &amp; | &amp; * <br />
+\end{bmatrix}
+]</p>
+<p>Các pivot (1) nằm chéo xuống dưới, và dưới (và trên) pivot là 0.</p>
+<p><strong>Nói cách khác:</strong></p>
+<blockquote>
+<p>Mục tiêu = biến ma trận về dạng <em>đơn vị</em> (identity) ở phần trái, và kết quả ở phần phải (nếu là augmented matrix).</p>
+</blockquote>
+<hr />
+<h2 id="-cách-tư-duy-theo-tầng-3-cấp"><a class="header" href="#-cách-tư-duy-theo-tầng-3-cấp">🧠 Cách tư duy theo tầng (3 cấp)</a></h2>
+<h3 id="cấp-1-nhìn-chiến-lược--không-nhìn-con-số"><a class="header" href="#cấp-1-nhìn-chiến-lược--không-nhìn-con-số"><strong>Cấp 1: Nhìn chiến lược – không nhìn con số</strong></a></h3>
+<p>Hãy tưởng tượng ma trận như “một tam giác” bạn cần làm phẳng.
+Bước đi luôn có thứ tự:</p>
+<p>1️⃣ <strong>Tạo pivot đầu tiên (thường là phần tử góc trái trên)</strong>
+2️⃣ <strong>Xoá mọi thứ bên dưới pivot đó về 0</strong>
+3️⃣ <strong>Chuyển sang cột kế tiếp → tạo pivot tiếp theo</strong>
+4️⃣ <strong>Xoá mọi thứ bên dưới (và trên) pivot</strong>
+5️⃣ <strong>Chuẩn hoá pivot = 1</strong></p>
+<p>Chỉ có 3 “nước đi” bạn được phép:</p>
+<ul>
+<li>Đổi hàng</li>
+<li>Nhân hàng với một số ≠ 0</li>
+<li>Cộng bội của hàng này vào hàng khác</li>
+</ul>
+<p>Hết.</p>
+<p>👉 Vậy nên: <strong>mỗi khi bạn thấy một phần tử ≠ 0 nơi pivot đáng lẽ phải là 1, hãy chia cả hàng cho chính nó.</strong>
+<strong>Mỗi khi bạn thấy phần tử ≠ 0 nơi pivot đáng lẽ phải là 0, hãy trừ đi bội thích hợp của hàng pivot.</strong></p>
+<hr />
+<h3 id="cấp-2-nghĩ-như-xử-lý-cột-pivot"><a class="header" href="#cấp-2-nghĩ-như-xử-lý-cột-pivot"><strong>Cấp 2: Nghĩ như “xử lý cột pivot”</strong></a></h3>
+<p>Khi bạn làm, hãy chỉ nhìn <strong>một cột tại một thời điểm.</strong></p>
+<p>Ví dụ ma trận 3×3:</p>
+<p>[
+\begin{bmatrix}
+2 &amp; 1 &amp; -1 <br />
+-3 &amp; -1 &amp; 2 <br />
+-2 &amp; 1 &amp; 2
+\end{bmatrix}
+]</p>
+<p><strong>Bước 1:</strong> Cột đầu tiên là cột pivot.</p>
+<ul>
+<li>Pivot nên nằm trên cùng → Nếu a₁₁ = 0, đổi hàng với hàng dưới có số ≠ 0.</li>
+<li>Nếu pivot ≠ 1, chia hàng đó cho chính pivot → pivot = 1.
+→ ở đây, chia hàng 1 cho 2.</li>
+</ul>
+<p>[
+\begin{bmatrix}
+1 &amp; 1/2 &amp; -1/2 <br />
+-3 &amp; -1 &amp; 2 <br />
+-2 &amp; 1 &amp; 2
+\end{bmatrix}
+]</p>
+<p><strong>Bước 2:</strong> Xoá các phần tử <em>dưới pivot</em> bằng cách cộng bội của hàng pivot.</p>
+<ul>
+<li>Ta muốn biến -3 và -2 thành 0.</li>
+<li>Để xóa -3, ta cộng <strong>3 × (hàng 1)</strong> vào hàng 2.</li>
+<li>Để xóa -2, ta cộng <strong>2 × (hàng 1)</strong> vào hàng 3.</li>
+</ul>
+<p>→ Khi bạn “nghĩ ra con số 3 và 2” là vì bạn nhìn:
+[
+\text{Bạn có } -3 \text{ và pivot là } 1 \Rightarrow \text{bội cần thêm = } 3.
+]</p>
+<p>[
+\text{Bạn có } -2 \text{ và pivot là } 1 \Rightarrow \text{bội cần thêm = } 2.
+]</p>
+<p>Không có gì bí mật cả — chỉ là <em>“làm sao để tổng = 0”</em>.</p>
+<hr />
+<h3 id="cấp-3-sau-khi-tạo-1-cột-pivot-hoàn-chỉnh--chuyển-sang-cột-kế"><a class="header" href="#cấp-3-sau-khi-tạo-1-cột-pivot-hoàn-chỉnh--chuyển-sang-cột-kế"><strong>Cấp 3: Sau khi tạo 1 cột pivot hoàn chỉnh → chuyển sang cột kế</strong></a></h3>
+<p>Giờ pivot cột 1 đã ổn (trên = 1, dưới = 0).
+Chuyển sang <strong>cột 2</strong>, làm tương tự:</p>
+<ul>
+<li>Đặt pivot tại hàng 2 (cột 2). Nếu chỗ đó = 0, đổi hàng với hàng dưới.</li>
+<li>Chia hàng cho chính phần tử pivot → pivot = 1.</li>
+<li>Xoá phần tử bên dưới và bên trên pivot → về 0.</li>
+</ul>
+<p>Làm tiếp cho cột 3, cột 4,… cho đến khi đạt RREF.</p>
+<hr />
+<h2 id="-cách-nghĩ-ra-số-nhân--mẹo-vàng"><a class="header" href="#-cách-nghĩ-ra-số-nhân--mẹo-vàng">⚙️ Cách “nghĩ ra số nhân” – Mẹo vàng</a></h2>
+<p><strong>Giả sử ta đang muốn xoá phần tử ở vị trí (i, j):</strong></p>
+<ul>
+<li>pivot nằm ở hàng p, cùng cột j.</li>
+<li>Giá trị hiện tại của pivot là (a_{pj}), và giá trị ở hàng i là (a_{ij}).</li>
+</ul>
+<p>Ta muốn:
+[
+a_{ij} + k a_{pj} = 0 \Rightarrow k = -\frac{a_{ij}}{a_{pj}}
+]
+→ <strong>Đây là con số để nhân vào hàng pivot trước khi cộng vào hàng i.</strong></p>
+<p>Ví dụ:</p>
+<ul>
+<li>Pivot = 1, phần tử dưới = -3 → (k = -(-3)/1 = 3).
+(nghĩa là: <em>cộng 3 × hàng pivot vào hàng đó</em>)</li>
+<li>Pivot = 2, phần tử dưới = 6 → (k = -6/2 = -3).
+(nghĩa là: <em>trừ 3 × hàng pivot</em>)</li>
+</ul>
+<p><strong>👉 Công thức nhớ nhanh:</strong></p>
+<blockquote>
+<p>"Muốn xoá phần tử x bằng pivot y → nhân hàng pivot với (−x/y) và cộng vào hàng đó."</p>
+</blockquote>
+<hr />
+<h2 id="-khi-nào-nên-đổi-hàng"><a class="header" href="#-khi-nào-nên-đổi-hàng">🧩 Khi nào nên đổi hàng?</a></h2>
+<ul>
+<li>Khi pivot hiện tại = 0 → bắt buộc.</li>
+<li>Hoặc khi pivot quá “xấu” (phân số khó chịu), bạn có thể đổi hàng để lấy pivot gọn hơn.
+(Ví dụ chọn pivot = 1 hoặc -1 để dễ tính.)</li>
+</ul>
+<hr />
+<h2 id="-khi-nào-nên-chia-hàng"><a class="header" href="#-khi-nào-nên-chia-hàng">🔁 Khi nào nên chia hàng?</a></h2>
+<ul>
+<li>Khi bạn muốn pivot = 1.</li>
+<li>Thường chia <strong>sau khi đã xoá các phần tử bên dưới</strong>, để tránh làm rối số.</li>
+<li>Nhưng nếu pivot ban đầu là số đẹp (2, -1, 3) thì chia sớm cũng ổn.</li>
+</ul>
+<hr />
+<h2 id="-tổng-hợp-trình-tự-chuẩn-bài-thi"><a class="header" href="#-tổng-hợp-trình-tự-chuẩn-bài-thi">🧩 Tổng hợp trình tự “chuẩn bài thi”</a></h2>
+<blockquote>
+<p><strong>Mục tiêu:</strong> đưa ma trận về RREF bằng thao tác tối giản, sạch đẹp.</p>
+</blockquote>
+<p>1️⃣ Tìm cột pivot đầu tiên (cột chứa phần tử ≠ 0, càng trái càng tốt)
+2️⃣ Đưa pivot lên đầu (đổi hàng nếu cần)
+3️⃣ Chia hàng pivot cho chính nó để pivot = 1
+4️⃣ Xoá các phần tử dưới pivot (về 0)
+5️⃣ Lặp lại cho cột kế tiếp (bắt đầu từ hàng tiếp theo)
+6️⃣ Khi tất cả pivot xong → quay lại xoá phần tử <em>bên trên pivot</em>
+7️⃣ Kết quả cuối: mỗi pivot = 1, các cột pivot có 0 ở trên và dưới nó.</p>
+<hr />
+<h2 id="-bài-luyện-rèn-phản-xạ"><a class="header" href="#-bài-luyện-rèn-phản-xạ">🎓 Bài luyện “rèn phản xạ”</a></h2>
+<p>Để bạn hiểu thật sâu cách “nghĩ ra số nhân”, hãy tự làm 2 bài này (rất kinh điển):</p>
+<h3 id="bài-1"><a class="header" href="#bài-1">Bài 1</a></h3>
+<p>[
+\begin{bmatrix}
+2 &amp; 4 &amp; -2 <br />
+-1 &amp; -2 &amp; 1 <br />
+1 &amp; 2 &amp; -1
+\end{bmatrix}
+]</p>
+<p>→ Hãy tự làm row reduction và ghi lại <strong>vì sao chọn số nhân mỗi lần</strong>.
+→ Khi xong, bạn sẽ thấy mọi bước đều chỉ là <em>“làm sao để biến phần tử này thành 0”</em>.</p>
+<h3 id="bài-2"><a class="header" href="#bài-2">Bài 2</a></h3>
+<p>[
+\begin{bmatrix}
+1 &amp; 2 &amp; -1 &amp; 3 <br />
+2 &amp; 4 &amp; 1 &amp; 7 <br />
+-1 &amp; -2 &amp; 2 &amp; -1
+\end{bmatrix}
+]</p>
+<p>→ Đây là bài augmented matrix (giải hệ).
+→ Hãy đi đến RREF và viết ra nghiệm tổng quát.</p>
+<div style="break-before: page; page-break-before: always;"></div><h2 id="nguyên-tắc-học-mỗi-ngày-2-giờ"><a class="header" href="#nguyên-tắc-học-mỗi-ngày-2-giờ">Nguyên tắc học mỗi ngày (2 giờ)</a></h2>
+<ul>
+<li>0–10 phút: chuẩn bị (mục tiêu ngày + mở sách)</li>
+<li>50 phút: Học lý thuyết trọng tâm — đọc Rosen + ghi chú (tập trung công thức, định nghĩa)</li>
+<li>40 phút: Ví dụ mẫu có lời giải (bước từng bước — chú ý cách viết lời chứng minh)</li>
+<li>20 phút: Làm bài tập luyện (tự làm), - 10 phút: rà soát + ghi lỗi sai / ghi flashcard cho công thức/định nghĩa</li>
+</ul>
+<hr />
+<h2 id="ngày-1--statements--propositions--logical-equivalences-2h"><a class="header" href="#ngày-1--statements--propositions--logical-equivalences-2h">Ngày 1 — Statements &amp; Propositions + Logical equivalences (2h)</a></h2>
+<p><strong>Mục tiêu:</strong> Hiểu cặp mệnh đề, liên kết logic, phủ định, phép toán trên mệnh đề, bảng chân trị, các đẳng thức logic quan trọng, chuyển đổi biểu thức chứa \( \to \), \( \leftrightarrow \), \( \land \), \( \lor \), \( \neg \).</p>
+<p><strong>Lý thuyết cần nắm</strong></p>
+<ul>
+<li>Định nghĩa: proposition, compound proposition, connective (\( \neg \), \( \land \), \( \lor \), \( \to \), \( \leftrightarrow \)).</li>
+<li>Tương đương logic: De Morgan, distributive, associative, commutative, implication equivalence: \( p\to q \equiv \neg p \lor q \).</li>
+<li>Cách dùng bảng chân trị để chứng minh 2 công thức tương đương.</li>
+</ul>
+<p><strong>Ví dụ mẫu (giải ngắn):</strong>
+Chứng minh \( ((p\to q)\lor(p\to r)) \) tương đương với \( (p\to(q\lor r)) \).</p>
+<p>Lời giải tóm tắt (biến đổi đại số logic):
+\[
+(p\to q)\lor(p\to r) \equiv (\neg p\lor q)\lor(\neg p\lor r) \
+\equiv \neg p \lor (q\lor r) \equiv p\to (q\lor r).
+\]</p>
+<p><strong>Bài luyện (tự làm 15–20 phút):</strong></p>
+<ol>
+<li>Chứng minh bằng bảng chân trị: \( ((p\land (p\to q))\to q) \) là một tautology.</li>
+<li>Biến đổi: \( (\neg (p\lor (q\land r))) \) thành dạng rút gọn (D. Morgan).</li>
+<li>Viết lại \( ((p\to q)\land(\neg q)) \) theo dạng không chứa \( \to \).</li>
+</ol>
+<p><strong>Mẹo thi:</strong> Khi thấy \( \to \), thay luôn bằng \( \neg p \lor q \); khi cần đối chứng sự tương đương, dùng bảng chân trị cho 3–4 biến, nhưng nếu nhiều biến hãy dùng biến đổi đại số logic.</p>
+<hr />
+<h2 id="ngày-2--quantifiers--exists---forall---translating-statements-2h"><a class="header" href="#ngày-2--quantifiers--exists---forall---translating-statements-2h">Ngày 2 — Quantifiers (\( \exists \), \( \forall \)) &amp; Translating statements (2h)</a></h2>
+<p><strong>Mục tiêu:</strong> Dịch câu tiếng Anh ⇄ công thức chứa biến, hiểu phủ định của quantifier, scope của quantifier, ambiguitiy trong ngoặc.</p>
+<p><strong>Lý thuyết cần nắm</strong></p>
+<ul>
+<li>\( \forall x P(x) \), \( \exists x P(x) \); phủ định: \( \neg(\forall xP(x)) \equiv \exists x \neg P(x) \), \( \neg(\exists xP(x)) \equiv \forall x \neg P(x) \).</li>
+<li>Thứ tự quantifiers quan trọng: \( \forall x\exists y \neq \exists y\forall x \).</li>
+<li>Cách dịch chính xác và xử lý ngoặc.</li>
+</ul>
+<p><strong>Ví dụ dịch (theo yêu cầu mẫu của bạn):</strong>
+Với \( P(x) \): “x biết tiếng Nga”, \( Q(x) \): “x biết C++”, domain là tất cả HS trong trường:</p>
+<p>a. “There is a student … who can speak Russian and who knows C++.”
+→ \( \exists x, (P(x)\land Q(x)). \)</p>
+<p>b. “There is a student … who can speak Russian but who does not know C++.”
+→ \( \exists x, (P(x)\land \neg Q(x)). \)</p>
+<p>c. “Every student … either can speak Russian or knows C++.”
+→ \( \forall x, (P(x)\lor Q(x)). \)</p>
+<p>d. “No student … can speak Russian or knows C++.”
+→ Có hai cách viết tương đương: \( \neg \exists x, (P(x)\lor Q(x)) \) hoặc \( \forall x,(\neg P(x)\land \neg Q(x)). \)</p>
+<p><strong>Ví dụ dịch sang tiếng Anh (printer predicates):</strong></p>
+<ul>
+<li>\( F(p) \): “Printer p out of service”, \( B(p) \): “Printer p busy”, \( L(j) \): “job j lost”, \( Q(j) \): “job j queued”.</li>
+</ul>
+<p>a. \( \big(\exists p,(F(p)\land B(p))\big)\to \exists j,L(j) \)
+→ “If there exists a printer that is both out of service and busy, then there exists a print job that is lost.”</p>
+<p>b. \( (\forall p,B(p))\to \exists j,Q(j) \)
+→ “If every printer is busy, then there exists at least one print job that is queued.”</p>
+<p>c. \( \big(\exists j,(Q(j)\land L(j))\big)\to \exists p,F(p) \)
+→ “If there exists a job that is both queued and lost, then there exists a printer that is out of service.”</p>
+<p>d. \( (\forall p,B(p)\land\forall j,Q(j))\to\exists j,L(j) \)
+→ “If all printers are busy and all jobs are queued, then there exists at least one lost job.”</p>
+<p><strong>Bài luyện:</strong></p>
+<ol>
+<li>Viết công thức cho “Có đúng một học sinh biết cả Nga và C++.” (Dùng \( \exists! \) hoặc \( \exists \) với điều kiện độc nhất).</li>
+<li>Phủ định câu \( c \) ở trên: viết công thức phủ định và dịch sang tiếng Anh.</li>
+</ol>
+<p><strong>Mẹo thi:</strong> Luôn chú ý thứ tự quantifier; đọc kỹ xem câu hỏi nói “every” hay “there exists”. Viết rõ phạm vi quantifier (parentheses) khi cần.</p>
+<hr />
+<h2 id="ngày-3--methods-of-proofs-direct-contraposition-contradiction-cases-2h"><a class="header" href="#ngày-3--methods-of-proofs-direct-contraposition-contradiction-cases-2h">Ngày 3 — Methods of Proofs (Direct, Contraposition, Contradiction, Cases) (2h)</a></h2>
+<p><strong>Mục tiêu:</strong> Biết lựa chọn cách chứng minh phù hợp và trình bày chuẩn (mở đầu, giả thiết, cần chứng minh, bước logic, kết luận).</p>
+<p><strong>Lý thuyết cần nắm</strong></p>
+<ul>
+<li>Direct proof: từ giả thiết suy ra kết luận trực tiếp.</li>
+<li>Contraposition: chứng minh \( (p\to q) \) bằng cách chứng minh \( (\neg q \to \neg p) \).</li>
+<li>Contradiction: giả sử phủ định kết luận và suy ra mâu thuẫn.</li>
+<li>Proof by cases: chia các trường hợp exhaustive.</li>
+</ul>
+<p><strong>Ví dụ mẫu 1 (direct/contradiction):</strong>
+“Prove there is no positive integer \( n \) such that \( n^2 + n^3 = 100. \)”</p>
+<p>Giải (dạng trực quan + chính tắc):
+\( n^2+n^3 = n^2(1+n)=100. \) Vì \( n\ge1 \), hàm \( f(n)=n^2(1+n) \) tăng với \( n \). Kiểm tra \( n=4 \): \( f(4)=16\cdot5=80&lt;100 \). \( n=5 \): \( 25\cdot6=150&gt;100 \). Vì \( f \) tăng nên không tồn tại \( n\in\mathbb{Z}^+ \) với \( f(n)=100 \). (Hoặc làm bảng kiểm tra các ước của 100 nếu muốn chặt chẽ: chỉ có các n sao cho \( n^2 \) chia 100 \( \Rightarrow n =1,2,5,10 \) ; thử từng n đều không thỏa.)</p>
+<p><strong>Ví dụ mẫu 2 (contradiction):</strong>
+“Prove: If \( x^3 \) is irrational and \( x\ge0 \) then \( \sqrt{x} \) is irrational.”
+Hướng: chứng minh bằng phản chứng: giả sử \( \sqrt{x} \) hữu tỉ \( \Rightarrow \sqrt{x}=a/b \Rightarrow x=(a/b)^2 \Rightarrow x^3=(a/b)^6 \) là hữu tỉ \( \to \) mâu thuẫn. Vậy \( \sqrt{x} \) vô tỉ.</p>
+<p><strong>Bài luyện (chọn 2–3):</strong></p>
+<ol>
+<li>Chứng minh: “Nếu \( n \) nguyên tố chia \( ab \), thì \( n \) chia \( a \) hoặc \( n \) chia \( b. \)” (dùng tính chất nguyên tố)</li>
+<li>Chứng minh: “Số căn bậc hai của \( 2 \) là vô tỉ” (phản chứng).</li>
+<li>Dạng bài: chứng minh \( 2^n &gt; n^2 \) cho mọi \( n \) lớn hơn 5 (có thể dùng induction vào ngày 4).</li>
+</ol>
+<p><strong>Mẹo thi:</strong> Nếu mệnh đề dạng “If … then …” mà q khó xử lý, thử phủ định q và chứng minh \( \neg q \Rightarrow \neg p \) (contraposition). Dạng “vô tồn tại” dùng phản chứng kiểm tra mâu thuẫn.</p>
+<hr />
+<h2 id="ngày-4--mathematical-induction--strong-induction-2h"><a class="header" href="#ngày-4--mathematical-induction--strong-induction-2h">Ngày 4 — Mathematical Induction &amp; Strong Induction (2h)</a></h2>
+<p><strong>Mục tiêu:</strong> Nắm rõ induction cơ bản và induction mạnh, biết cấu trúc bài chứng: base case, inductive hypothesis, inductive step.</p>
+<p><strong>Lý thuyết cần nắm</strong></p>
+<ul>
+<li>Induction tiêu chuẩn: chứng minh \( P(1) \) (hoặc \( P(0) \)), giả sử \( P(k) \) \( \Rightarrow \) chứng \( P(k+1) \).</li>
+<li>Induction mạnh: giả sử \( P(1),\dots,P(k) \) để chứng \( P(k+1) \) — dùng khi \( k+1 \) phụ thuộc trên nhiều tiền đề.</li>
+<li>Kỹ thuật biến đổi bất đẳng thức trong bước inductive.</li>
+</ul>
+<p><strong>Ví dụ mẫu (induction):</strong>
+Chứng minh \( (1+2+\dots + n = \frac{n(n+1)}{2}) \).
+Base: \( n=1 \) đúng. Giả sử đúng cho \( n=k \). Khi đó
+\[
+1+\dots +k + (k+1) = \frac{k(k+1)}{2} + (k+1) = \frac{(k+1)(k+2)}{2}.
+\]
+Vậy đúng cho \( k+1 \).</p>
+<p><strong>Bài luyện (3 bài):</strong></p>
+<ol>
+<li>Dùng induction chứng minh với mọi \( n\ge1 \): \( 2^n &gt; n \).</li>
+<li>Dùng induction mạnh để chứng: mọi số nguyên \( n\ge2 \) có thể phân tích thành tích các số nguyên tố. (yêu cầu ý tưởng cơ bản chứng \( P(k) \) \( \to \) \( P(k+1) \) có hai trường hợp).</li>
+<li>Chứng minh: \( 1^3 + 2^3 + \dots + n^3 = \left(\frac{n(n+1)}{2}\right)^2 \).</li>
+</ol>
+<p><strong>Mẹo thi:</strong> Viết rõ base case; với induction mạnh, nói rõ tại sao cần giả thuyết mạnh hơn (ví dụ \( k+1 \) phụ thuộc nhiều hơn 1 giá trị trước đó).</p>
+<hr />
+<h2 id="ngày-5--set-theory-operations-functions-2h"><a class="header" href="#ngày-5--set-theory-operations-functions-2h">Ngày 5 — Set Theory, Operations, Functions (2h)</a></h2>
+<p><strong>Mục tiêu:</strong> Nắm định nghĩa tập hợp, các toán tử (\( \cup \), \( \cap \), , \( \subseteq \)), hàm (injective, surjective, bijective), nghịch đảo hàm, ảnh \( f(A) \), nguyên nguyên ảnh (\( f^{-1}(A) \)).</p>
+<p><strong>Lý thuyết cần nắm</strong></p>
+<ul>
+<li>Định nghĩa \( f(A) = {f(x): x\in A} \); \( f^{-1}(B)={x: f(x)\in B} \).</li>
+<li>Cách chứng tính injective/surjective: dùng định nghĩa (chứng minh hoặc phản chứng).</li>
+<li>Inverse function tồn tại khi và chỉ khi f là bijection.</li>
+</ul>
+<p><strong>Ví dụ mẫu 1 (hàm ảnh/nguyên ảnh):</strong>
+Cho \( f:\mathbb{R}\to\mathbb{R},\ f(x)=x^2+3x-4 \) và \( A={0,-6} \). Tìm \( f(A) \) và \( f^{-1}(A) \).</p>
+<ul>
+<li>\( f(0) = -4 \). \( f(-6)=36 -18 -4 =14. \) \( \to f(A)={-4,14}. \)</li>
+<li>\( f^{-1}(A)={x: f(x)=0 \text{ or } f(x)=-6}. \)
+<ul>
+<li>Giải \( x^2+3x-4=0 \to (x+4)(x-1)=0 \to x=-4,1 \).</li>
+<li>Giải \( x^2+3x-4=-6 \to x^2+3x+2=0 \to (x+1)(x+2)=0 \to x=-1,-2 \).
+\( \to f^{-1}(A)={-4,1,-1,-2}. \)</li>
+</ul>
+</li>
+</ul>
+<p><strong>Ví dụ mẫu 2 (injective/surjective):</strong>
+\( f:\mathbb{N}\to\mathbb{N},\ f(x)=2x+1. \)</p>
+<ul>
+<li>Injective? Nếu \( 2x_1+1=2x_2+1 \Rightarrow x_1=x_2 \). Vậy injective: có.</li>
+<li>Surjective? Không: giá trị f(x) luôn lẻ, nên không thể đạt các số chẵn \( \Rightarrow \) không surjective. Vậy không bijection.</li>
+</ul>
+<p><strong>Bài luyện:</strong></p>
+<ol>
+<li>
+<p>Cho \( f(x)=x^3-x \). Tìm \( a,b \) nếu \( f^{-1}(a)={0,-1,b} \). (ý tưởng: f(0)=0, f(-1)=-1+1=0?? check: f(-1)= -1 - (-1) =? careful: compute \( f(x)=x^3 - x \). f(0)=0, f(-1)= -1 +1 =0, f(1)=1 -1=0 \( \to \) so 0 preimage is \( {-1,0,1} \). Thus maybe a=0 and b=1. )
+\( \to \) Kết luận: nếu \( f^{-1}(a)={0,-1,b} \) thì a = 0 và b = 1. (đi kèm cách tính: giải \( f(x)=a \) và suy ra các nghiệm).</p>
+</li>
+<li>
+<p>Chứng minh hoặc bác \( f(x)=x^2 \) là injection trên domain \( \mathbb{R} \). (Không; vì f(1)=f(-1). Nhưng trên domain \( [0,\infty) \) thì có).</p>
+</li>
+</ol>
+<p><strong>Mẹo thi:</strong> Khi yêu cầu tìm \( f^{-1}(A) \) nhớ xét tất cả nghiệm. Khi chứng injective, dùng định nghĩa hoặc lấy \( f(x1)=f(x2) \) rút ra \( x1=x2 \); surjective: cho y bất kỳ, tìm x sao cho \( f(x)=y \) — nếu không tìm được với một y thì không surjective.</p>
+<hr />
+<h2 id="ngày-6--groups-rings-fields-tổng-quan--modular-arithmetic-2h"><a class="header" href="#ngày-6--groups-rings-fields-tổng-quan--modular-arithmetic-2h">Ngày 6 — Groups, Rings, Fields (tổng quan) &amp; Modular Arithmetic (2h)</a></h2>
+<p><strong>Mục tiêu:</strong> Hiểu khái quát cấu trúc đại số (định nghĩa nhóm,nhóm Abel, ring, field), vận dụng số học mô-đun: phép nhân nghịch đảo modulo, Euclidean algorithm, extended Euclidean algorithm cho nghịch đảo modulo, giải phương trình đồng dư.</p>
+<p><strong>Lý thuyết cần nắm</strong></p>
+<ul>
+<li>Nhóm: tập G với phép \( * \) có tính đóng, associative, phần tử đơn vị e, phần tử nghịch đảo. Abelian nếu commutative.</li>
+<li>Ring: tập với hai phép \( + \), \( \cdot \); Field: ring có mọi phần tử \( \neq0 \) có nghịch đảo nhân. (hiểu khái niệm, ít bài tính chứng minh chuyên sâu trong lộ trình này)</li>
+<li>Modular arithmetic: \( a\equiv b \pmod m \). Nghịch đảo \( a^{-1} \) tồn tại mod m iff gcd(a,m)=1. Tìm nghịch đảo bằng Extended Euclidean Algorithm.</li>
+</ul>
+<p><strong>Ví dụ mẫu (Extended Euclid):</strong></p>
+<ol>
+<li>Giải \( 13x \equiv 1 \pmod{29} \).</li>
+</ol>
+<p>Tìm nghịch đảo của 13 modulo 29. Ta làm Euclid:
+\[
+29 = 2\cdot13 + 3 \
+13 = 4\cdot3 + 1 \
+1 = 13 - 4\cdot3 = 13 - 4(29 - 2\cdot13) = 9\cdot13 - 4\cdot29
+\]
+\( 9\cdot13 \equiv 1 \pmod{29} \). Vậy \( x \equiv 9 \).</p>
+<ol start="2">
+<li>Giải \( 134x \equiv 1 \pmod{467} \) (ví dụ bạn hay gặp). Mình tính Extended Euclid:
+\[
+467 = 3\cdot134 + 65 \
+134 = 2\cdot65 + 4 \
+65 = 16\cdot4 + 1 \
+\text{back substitute:} \
+1 = 65 - 16\cdot4 \
+4 = 134 - 2\cdot65 \to 1 = 65 - 16(134 - 2\cdot65) = 33\cdot65 - 16\cdot134 \
+65 = 467 - 3\cdot134 \to 1 = 33(467 - 3\cdot134) - 16\cdot134 = 33\cdot467 - 115\cdot134.
+\]
+Do đó \( (-115\cdot134 + 33\cdot467 = 1) \Rightarrow \) modulo 467, \( (-115\cdot134 \equiv 1) \). \( (-115 \bmod 467 = 467-115 = 352) \). Vậy \( x \equiv 352 \pmod{467} \). (Kiểm tra: \( (134\cdot352 \bmod 467 = 1). \))</li>
+</ol>
+<p><strong>Bài luyện số học (3 bài):</strong></p>
+<ol>
+<li>Tìm \( x \) sao cho \( 17x \equiv 1 \pmod{312} \) (kiểm tra gcd; nếu gcd \( \neq1 \) thì vô nghiệm).</li>
+<li>Giải hệ đồng dư bằng CRT (nếu biết): ví dụ \( x\equiv 2\pmod3,\ x\equiv 3\pmod5 \).</li>
+<li>Tìm inverse của 25 mod 77 nếu tồn tại.</li>
+</ol>
+<p><strong>Mẹo thi:</strong> Trước khi giải nghịch đảo luôn kiểm tra gcd(a,m). Viết bước Euclid đầy đủ (chia lấy dư), sau đó back-substitute cẩn thận; nhớ rút mod cuối cùng.</p>
+<hr />
+<h2 id="ngày-7--tổng-ôn--mock-test-2-giờ-2h"><a class="header" href="#ngày-7--tổng-ôn--mock-test-2-giờ-2h">Ngày 7 — Tổng ôn + Mock test 2 giờ (2h)</a></h2>
+<p><strong>Mục tiêu:</strong> Làm 1 bài kiểm tra mô phỏng (khoảng 60–80 phút) gồm cả trắc nghiệm + tự luận, sau đó dành thời gian sửa lỗi và ôn flashcards.</p>
+<p><strong>Đề mock (gợi ý cấu trúc ~60–75 phút làm, 30–45 phút sửa):</strong></p>
+<ol>
+<li>(Logic, 10 điểm) Chứng minh \( ((p\land (p\to q))\to q) \) là tautology. (bảng chân trị hoặc biến đổi).</li>
+<li>(Quantifiers, 10 điểm) Viết các câu sau dưới dạng công thức: “Mọi thành viên lớp đều biết một trong hai ngôn ngữ C++ hoặc Python” + viết phủ định của nó.</li>
+<li>(Proofs, 15 điểm) Chứng minh rằng không tồn tại số nguyên dương \( n \) sao cho \( n^2+n^3=100 \). (chứng minh chặt chẽ)</li>
+<li>(Induction, 15 điểm) Dùng induction chứng minh \( 1^3+2^3+\dots+n^3 = \left(\frac{n(n+1)}{2}\right)^2. \)</li>
+<li>(Sets &amp; Functions, 15 điểm) Cho \( f(x)=x^2+3x-4 \). Tìm \( f(A) \) và \( f^{-1}(A) \) với \( A={0,-6} \). Kiểm tra injective/surjective khi domain/codomain là \( \mathbb{R} \).</li>
+<li>(Modular, 15 điểm) Tìm \( x \) sao cho \( 134x\equiv 1 \pmod{467} \). (viết full Euclidean algorithm).</li>
+</ol>
+<p><strong>Sau khi làm:</strong> So sánh với đáp án mẫu (nếu muốn mình có thể gửi đáp án chi tiết). Ghi lại những chỗ mất điểm, lập flashcard cho mỗi lỗi.</p>
+<hr />
+<h2 id="chiến-lược-chung-để-đạt-910"><a class="header" href="#chiến-lược-chung-để-đạt-910">Chiến lược chung để đạt 9–10</a></h2>
+<ol>
+<li><strong>Hiểu định nghĩa trước khi làm</strong> — các câu hỏi tự luận phần lớn điểm là cách trình bày &amp; đúng định nghĩa (ví dụ trong chứng minh injective, phải bắt đầu bằng “Giả sử f(x1)=f(x2)…”).</li>
+<li><strong>Viết rõ ràng từng bước</strong> — đặc biệt trong proofs: nêu giả thiết, mục tiêu, từng bước logic, kết luận.</li>
+<li><strong>Học các mẫu chứng minh</strong> (một số mẫu chuẩn hay xuất hiện): chứng minh vô tỉ, chứng minh tồn tại bằng cách cho ví dụ, chứng minh duy nhất bằng giả sử hai nghiệm rồi chỉ ra bằng nhau.</li>
+<li><strong>Biết khi nào dùng bảng chân trị, khi nào biến đổi đại số logic</strong> — bảng cho ít biến, biến đổi thuận lợi nếu muốn rút gọn.</li>
+<li><strong>Với modular problems</strong>: luôn kiểm tra gcd; viết Euclid đầy đủ — tuyển giảng viên chấm thích nhìn thấy tiến trình Euclidean.</li>
+<li><strong>Quản lý thời gian trong thi</strong>: làm nhanh trắc nghiệm trước; để câu chứng minh khó cho cuối (nhưng để đủ thời gian cho 1–2 chứng minh trọng điểm).</li>
+<li><strong>Practice old exams</strong>: tập làm đề cũ (nếu có). Mỗi đề làm theo thời gian thật sẽ hữu ích.</li>
+</ol>
+<h2 id="checklist-1-trang-flashcard-bạn-nên-inghi-nhớ-trước-thi"><a class="header" href="#checklist-1-trang-flashcard-bạn-nên-inghi-nhớ-trước-thi">Checklist 1 trang (flashcard) bạn nên in/ghi nhớ trước thi</a></h2>
+<ul>
+<li>Các tương đương logic quan trọng (De Morgan, implication, distributive).</li>
+<li>Phủ định của \( \forall \), \( \exists \); đổi \( \forall\leftrightarrow\exists \).</li>
+<li>Cấu trúc chuẩn cho các loại proofs (direct, contra, contradiction, cases, induction).</li>
+<li>Steps của Extended Euclidean Algorithm (chia dư \( \to \) back-substitute).</li>
+<li>Định nghĩa injection/surjection/bijection + cách chứng minh.</li>
+<li>Công thức tổng quen thuộc (sum of first n, sum of squares, sum of cubes).ection + cách chứng minh.</li>
+<li>Công thức tổng quen thuộc (sum of first n, sum of squares, sum of cubes).</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            MathJax.Hub.Register.StartupHook('End', function() {
+                window.setTimeout(window.print, 100);
+            });
+        });
+        </script>
+
+    </div>
+    </body>
+</html>

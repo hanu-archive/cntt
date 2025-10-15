@@ -1,0 +1,422 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>61FIT2CAL - Toán cao cấp - A complete guide to Hanu&#x27;s CS Curriculum</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="highlight.css">
+        <link rel="stylesheet" href="tomorrow-night.css">
+        <link rel="stylesheet" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">A complete guide to Hanu&#x27;s CS Curriculum</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="toán-cao-cấp"><a class="header" href="#toán-cao-cấp">Toán cao cấp</a></h1>
+<p><a href="https://www.aerostudents.com/courses/linear-algebra/linear-algebra.php">Đại số tuyến tính</a></p>
+<h2 id="-mục-tiêu-tổng-quát-của-tuần"><a class="header" href="#-mục-tiêu-tổng-quát-của-tuần">🎯 Mục tiêu tổng quát của tuần</a></h2>
+<blockquote>
+<p>Nắm chắc 4 chủ đề cốt lõi:</p>
+<p>1️⃣ Hệ phương trình tuyến tính</p>
+<p>2️⃣ Ma trận &amp; ma trận nghịch đảo</p>
+<p>3️⃣ Định thức</p>
+<p>4️⃣ Không gian vectơ (bao gồm span, basis, dimension, subspaces)</p>
+</blockquote>
+<hr />
+<h2 id="-kế-hoạch-tự-học-7-ngày-2hngày"><a class="header" href="#-kế-hoạch-tự-học-7-ngày-2hngày">🗓️ Kế hoạch tự học 7 ngày (2h/ngày)</a></h2>
+<h3 id="-ngày-1--linear-equations--row-reduction"><a class="header" href="#-ngày-1--linear-equations--row-reduction"><strong>📘 Ngày 1 – Linear Equations &amp; Row Reduction</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Hiểu và thực hành thuần thục phép biến đổi ma trận, hệ phương trình tuyến tính.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Ch.1 – Sections 1.1 → 1.3</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>Gaussian &amp; Gauss–Jordan elimination</li>
+<li>Pivot, leading variable, free variable</li>
+<li>Consistent / inconsistent system</li>
+</ul>
+</li>
+<li>
+<p><strong>Làm bài tập:</strong> Lay 6th ed. → Section 1.2: các bài có kích thước 3×3 hoặc 3 phương trình 3 ẩn.</p>
+</li>
+<li>
+<p><strong>Mẹo ôn thi:</strong> Tự luyện thao tác row reduction bằng tay ít nhất 3 bài/ngày (dù sai cũng phải hoàn thiện).</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-2--matrix-algebra--inverse-matrix"><a class="header" href="#-ngày-2--matrix-algebra--inverse-matrix"><strong>📘 Ngày 2 – Matrix Algebra &amp; Inverse Matrix</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Nắm khái niệm ma trận và phép toán ma trận.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Ch.2 – Sections 2.1 → 2.3</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>Matrix addition, multiplication, transpose</li>
+<li>Identity matrix</li>
+<li>Inverse matrix (điều kiện tồn tại, cách tính bằng row reduction)</li>
+</ul>
+</li>
+<li>
+<p><strong>Làm bài tập:</strong> Section 2.2 + 2.3: Tính inverse, kiểm tra ( A^{-1}A = I ).</p>
+</li>
+<li>
+<p><strong>Gợi ý:</strong> Luyện thuộc quy tắc nghịch đảo 2×2, 3×3 và cách mở rộng bằng augmented matrix.</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-3--matrix-equations--applications"><a class="header" href="#-ngày-3--matrix-equations--applications"><strong>📘 Ngày 3 – Matrix Equations &amp; Applications</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Ôn lại quan hệ giữa hệ tuyến tính và phương trình ma trận.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Section 2.5 + 2.6</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>( Ax = b ) và ý nghĩa hình học</li>
+<li>Ma trận nghịch đảo trong giải hệ</li>
+<li>Các dạng bài kiểm tra: có nghiệm duy nhất, vô số nghiệm, vô nghiệm.</li>
+</ul>
+</li>
+<li>
+<p><strong>Bài tập:</strong> Giải ( Ax=b ) bằng hai cách: (a) Row Reduction, (b) Dùng ( A^{-1}b ) (nếu tồn tại).</p>
+</li>
+<li>
+<p><strong>Video gợi ý:</strong> [3Blue1Brown – Essence of Linear Algebra, Chapter 2–3]</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-4--determinants"><a class="header" href="#-ngày-4--determinants"><strong>📘 Ngày 4 – Determinants</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Hiểu cách tính và ứng dụng định thức.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Ch.3 – Sections 3.1 → 3.3</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>Laplace expansion</li>
+<li>Tính chất của determinant (hàng đổi chỗ, nhân hằng số, dòng trùng, etc.)</li>
+<li>Ứng dụng: kiểm tra ma trận khả nghịch.</li>
+</ul>
+</li>
+<li>
+<p><strong>Làm bài tập:</strong> Section 3.2, chọn bài 3×3, 4×4.</p>
+</li>
+<li>
+<p><strong>Mẹo thi:</strong> Rất nhiều đề thi hỏi “det(A)=0 ⇒ …?” hoặc “det(AB)=det(A)det(B)”. Học thuộc bảng tính chất.</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-5--vector-spaces--subspaces"><a class="header" href="#-ngày-5--vector-spaces--subspaces"><strong>📘 Ngày 5 – Vector Spaces &amp; Subspaces</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Hiểu bản chất không gian vectơ.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Ch.4 – Sections 4.1 → 4.3</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>Định nghĩa vector space</li>
+<li>Subspace, column space, null space</li>
+<li>Linear combination, span</li>
+</ul>
+</li>
+<li>
+<p><strong>Bài tập:</strong> Section 4.2: xác định một tập con có phải là subspace hay không.</p>
+</li>
+<li>
+<p><strong>Mẹo:</strong> Học thuộc 3 điều kiện subspace: (0 vector ∈ S, đóng cộng, đóng nhân).</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-6--basis-dimension--rank"><a class="header" href="#-ngày-6--basis-dimension--rank"><strong>📘 Ngày 6 – Basis, Dimension &amp; Rank</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Tổng hợp khái niệm cốt lõi cho phần Vector Space.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Sách: <em>Ch.4 – Sections 4.4 → 4.6</em></p>
+</li>
+<li>
+<p>Kiến thức:</p>
+<ul>
+<li>Linear independence</li>
+<li>Basis và Dimension</li>
+<li>Rank, Nullity, Rank-Nullity Theorem</li>
+</ul>
+</li>
+<li>
+<p><strong>Bài tập:</strong> Tìm basis cho column space hoặc null space.</p>
+</li>
+<li>
+<p><strong>Mẹo thi:</strong> Ghi nhớ cách tìm basis bằng row reduction – cực kỳ thường gặp trong đề cuối kỳ.</p>
+</li>
+</ul>
+<hr />
+<h3 id="-ngày-7--tổng-hợp--giả-lập-đề-thi"><a class="header" href="#-ngày-7--tổng-hợp--giả-lập-đề-thi"><strong>📘 Ngày 7 – Tổng hợp &amp; Giả lập đề thi</strong></a></h3>
+<p><strong>Mục tiêu:</strong> Tập trung luyện đề và nhận diện dạng bài.
+<strong>Tập trung:</strong></p>
+<ul>
+<li>
+<p>Làm lại các <strong>bài kiểm tra cuối chương (Chapter Review Exercises)</strong> trong Ch.1 → Ch.4.</p>
+</li>
+<li>
+<p>Tự tạo <strong>1 đề mô phỏng</strong> (5 bài):</p>
+<ol>
+<li>Giải hệ phương trình tuyến tính</li>
+<li>Tính inverse</li>
+<li>Tính determinant</li>
+<li>Xác định subspace</li>
+<li>Tìm basis, rank</li>
+</ol>
+</li>
+<li>
+<p>Ghi chú lại <strong>những lỗi sai / dạng dễ nhầm</strong> (ví dụ: nhầm pivot với free variable, quên kiểm tra det=0,...)</p>
+</li>
+</ul>
+<hr />
+<h2 id="-phần-bổ-trợ-tuỳ-chọn"><a class="header" href="#-phần-bổ-trợ-tuỳ-chọn">🧩 Phần bổ trợ (tuỳ chọn)</a></h2>
+<ul>
+<li>
+<p>🎥 <strong>Video:</strong></p>
+<ul>
+<li>[3Blue1Brown – Essence of Linear Algebra (1–6)] → trực quan hóa cực tốt.</li>
+<li>[Khan Academy – Linear Algebra Full Course] → luyện kỹ năng tính toán.</li>
+</ul>
+</li>
+<li>
+<p>📘 <strong>Flashcard công thức nhanh (tự viết hoặc Anki):</strong></p>
+<ul>
+<li>Cách tính inverse, determinant, rank, nullity.</li>
+</ul>
+</li>
+<li>
+<p>🧠 <strong>Mẹo ôn thi:</strong></p>
+<ul>
+<li>Mỗi công thức phải gắn với “ý nghĩa hình học” hoặc “ứng dụng giải bài”.</li>
+<li>Với bài ma trận, <strong>đừng nhẩm – hãy viết từng bước row reduction rõ ràng</strong>.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p>Nếu bạn muốn, mình có thể giúp bạn <strong>tạo luôn bảng tóm tắt 1 trang (cheat sheet)</strong> gồm:</p>
+<ul>
+<li>Công thức nhanh</li>
+<li>Quy tắc row reduction</li>
+<li>Cách kiểm tra linear independence / subspace / rank
+để bạn ôn trước ngày thi.</li>
+</ul>
+<p>👉 Bạn có muốn mình làm giúp phần “1 trang tóm tắt công thức + dạng bài ôn thi” này không?</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+                            <a rel="next prefetch" href="nam2-ki1/cal/cheatsheet.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+                    <a rel="next prefetch" href="nam2-ki1/cal/cheatsheet.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

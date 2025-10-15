@@ -1,0 +1,12 @@
+[book]
+authors = ["Khanh Duy"]
+language = "vi"
+multilingual = false
+src = "src"
+title = "A complete guide to Hanu's CS Curriculum"
+
+[build]
+build-dir = "docs"
+
+[output.html]
+mathjax-support = true
